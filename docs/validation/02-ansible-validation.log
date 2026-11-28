@@ -1,0 +1,23 @@
+
+PLAY [Validate Linux infrastructure] *******************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ai-platform-swarm-01]
+
+TASK [Display system information] **********************************************
+ok: [ai-platform-swarm-01] => {
+    "msg": [
+        "Hostname: ai-platform-swarm-01",
+        "OS: Rocky",
+        "OS version: 9.6",
+        "Kernel: 5.14.0-570.52.1.el9_6.x86_64",
+        "CPU: 4",
+        "Memory: 7935 MB",
+        "Default IPv4: 10.0.2.15",
+        "All IPv4 addresses: ['10.0.2.15', '192.168.56.10']"
+    ]
+}
+
+PLAY RECAP *********************************************************************
+ai-platform-swarm-01       : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

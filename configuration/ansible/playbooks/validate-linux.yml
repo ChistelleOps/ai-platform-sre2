@@ -1,0 +1,17 @@
+---
+- name: Validate Linux infrastructure
+  hosts: swarm_managers
+  gather_facts: true
+
+  tasks:
+    - name: Display system information
+      ansible.builtin.debug:
+        msg:
+          - "Hostname: {{ ansible_facts['hostname'] }}"
+          - "OS: {{ ansible_facts['distribution'] }}"
+          - "OS version: {{ ansible_facts['distribution_version'] }}"
+          - "Kernel: {{ ansible_facts['kernel'] }}"
+          - "CPU: {{ ansible_facts['processor_vcpus'] }}"
+          - "Memory: {{ ansible_facts['memtotal_mb'] }} MB"
+          - "Default IPv4: {{ ansible_facts['default_ipv4']['address'] }}"
+          - "All IPv4 addresses: {{ ansible_facts['all_ipv4_addresses'] }}"
