@@ -1,0 +1,28 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for swarm
+- name: Get current Docker Swarm state
+  ansible.builtin.command:
+    cmd: !unsafe "docker info --format '{{.Swarm.LocalNodeState}}'"
+  register: swarm_status
+  changed_when: false
+
+- name: Initialize Docker Swarm
+  ansible.builtin.command:
+    cmd: "docker swarm init --advertise-addr {{ swarm_advertise_addr }}"
+  when: swarm_status.stdout == "inactive"
+  no_log: true
+
+- name: Retrieve Swarm status after initialization
+  ansible.builtin.command:
+    cmd: !unsafe "docker info --format '{{.Swarm.LocalNodeState}} {{.Swarm.ControlAvailable}}'"
+  register: swarm_validation
+  changed_when: false
+
+- name: Validate Swarm manager
+  ansible.builtin.assert:
+    that:
+      - swarm_validation.stdout == "active true"
+    fail_msg: "Docker Swarm manager is not operational."
+    success_msg: "Docker Swarm manager is operational."
+

@@ -14,10 +14,16 @@ ok: [ai-platform-swarm-01] => {
         "CPU: 4",
         "Memory: 7935 MB",
         "Default IPv4: 10.0.2.15",
-        "All IPv4 addresses: ['10.0.2.15', '192.168.56.10']"
+        "All IPv4 addresses: ['172.18.0.1', '10.0.2.15', '192.168.56.10', '172.17.0.1']"
     ]
 }
 
+TASK [Validate requirements] ***************************************************
+ok: [ai-platform-swarm-01] => {
+    "changed": false,
+    "msg": "All system requirements passed successfully."
+}
+
 PLAY RECAP *********************************************************************
-ai-platform-swarm-01       : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ai-platform-swarm-01       : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 

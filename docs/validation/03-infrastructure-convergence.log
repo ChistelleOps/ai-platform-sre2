@@ -1,0 +1,39 @@
+
+PLAY [Configure AI platform source infrastructure] *****************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ai-platform-swarm-01]
+
+TASK [linux_base : Install Linux base packages] ********************************
+ok: [ai-platform-swarm-01]
+
+TASK [docker : Add Docker CE repository] ***************************************
+ok: [ai-platform-swarm-01]
+
+TASK [docker : Import Docker GPG signing key] **********************************
+ok: [ai-platform-swarm-01]
+
+TASK [docker : Install Docker packages] ****************************************
+ok: [ai-platform-swarm-01]
+
+TASK [docker : Enable and start Docker service] ********************************
+ok: [ai-platform-swarm-01]
+
+TASK [swarm : Get current Docker Swarm state] **********************************
+ok: [ai-platform-swarm-01]
+
+TASK [swarm : Initialize Docker Swarm] *****************************************
+skipping: [ai-platform-swarm-01]
+
+TASK [swarm : Retrieve Swarm status after initialization] **********************
+ok: [ai-platform-swarm-01]
+
+TASK [swarm : Validate Swarm manager] ******************************************
+ok: [ai-platform-swarm-01] => {
+    "changed": false,
+    "msg": "Docker Swarm manager is operational."
+}
+
+PLAY RECAP *********************************************************************
+ai-platform-swarm-01       : ok=9    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

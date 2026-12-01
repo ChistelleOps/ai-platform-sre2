@@ -1,0 +1,14 @@
+#SPDX-License-Identifier: MIT-0
+# defaults file for linux_base
+---
+linux_base_packages:
+  - curl
+  - wget
+  - git
+  - vim
+  - jq
+  - bind-utils
+  - tcpdump
+  - lsof
+  - iproute
+  - unzip

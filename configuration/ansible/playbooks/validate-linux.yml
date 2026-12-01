@@ -15,3 +15,15 @@
           - "Memory: {{ ansible_facts['memtotal_mb'] }} MB"
           - "Default IPv4: {{ ansible_facts['default_ipv4']['address'] }}"
           - "All IPv4 addresses: {{ ansible_facts['all_ipv4_addresses'] }}"
+
+
+    - name: Validate requirements
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['distribution'] == "Rocky"
+          - ansible_facts['processor_vcpus'] >= 4
+          - ansible_facts['memtotal_mb'] >= 7500
+          - ansible_facts['hostname'] == "ai-platform-swarm-01"
+          - "'192.168.56.10' in ansible_facts['all_ipv4_addresses']"
+        fail_msg: "Host failed one or more system requirements."
+        success_msg: "All system requirements passed successfully."

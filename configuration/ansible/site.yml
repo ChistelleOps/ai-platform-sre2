@@ -1,0 +1,10 @@
+---
+- name: Configure AI platform source infrastructure
+  hosts: swarm_managers
+  become: true
+  gather_facts: true
+
+  roles:
+    - linux_base
+    - docker
+    - swarm

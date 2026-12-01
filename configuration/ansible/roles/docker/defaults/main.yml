@@ -1,0 +1,12 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for docker
+docker_repo_url: https://download.docker.com/linux/rhel/docker-ce.repo
+docker_gpg_key_url: https://download.docker.com/linux/rhel/gpg
+
+docker_packages:
+  - docker-ce
+  - docker-ce-cli
+  - containerd.io
+  - docker-buildx-plugin
+  - docker-compose-plugin

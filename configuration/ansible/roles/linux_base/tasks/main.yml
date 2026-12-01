@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for linux_base
+- name: Install Linux base packages
+  ansible.builtin.dnf:
+    name: "{{ linux_base_packages }}"
+    state: present
